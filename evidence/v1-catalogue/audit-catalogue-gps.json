@@ -1,0 +1,37 @@
+{
+  "project": "ihuztjkblywzjdruusdj",
+  "mode": "live-read-only",
+  "source": "private.google_place_profiles",
+  "coordinateFields": [
+    "profile.identity.coordinates.latitude",
+    "profile.identity.coordinates.longitude"
+  ],
+  "homeReviews": {
+    "active": 201,
+    "validCoordinates": 201,
+    "matchingEstablishmentAndPlaceIdentity": 201,
+    "coordinateSources": {
+      "google_maps_initial_import": 124,
+      "google_maps_review_archive": 20,
+      "google_maps_place_details": 57
+    }
+  },
+  "daily": {
+    "sharedProjectionActive": true,
+    "publicationRevisionAvailable": true,
+    "streetFoodEstablishments": 117,
+    "validCoordinates": 117,
+    "coordinatesAndEstablishmentIdEqualToSource": 117,
+    "previewVenuesFound": 6
+  },
+  "catalogueAccess": {
+    "anonymousExecuteGranted": false,
+    "authenticatedExecuteGranted": true,
+    "validatesGoogleClaims": true
+  },
+  "browserReplay": {
+    "establishmentsInLocalExtract": 29,
+    "additionalBytesInHydratedTenDishResult": 506,
+    "additionalDailyProviderResponseBytes": 0
+  }
+}
