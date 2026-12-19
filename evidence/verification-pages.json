@@ -1,0 +1,162 @@
+{
+  "url": "https://ngpcao-spec.github.io/helpeat-openfreemap-validation/",
+  "checks": [
+    {
+      "label": "Démarrage, liste de 10 plats et PWA sans préchargement cartographique",
+      "result": "OK",
+      "details": {
+        "list": 10,
+        "pwa": "https://ngpcao-spec.github.io/helpeat-openfreemap-validation/",
+        "precached": 12,
+        "mapRequests": 0
+      }
+    },
+    {
+      "label": "Style Dark, tuiles réelles, attribution, cinq repères, zoom, déplacement et réutilisation",
+      "result": "OK",
+      "details": {
+        "source": "tiles.openfreemap.org",
+        "markerCount": 5,
+        "indexedRestaurants": [
+          "NHÀ HÀNG CẢM ĐỘNG",
+          "Nem Nướng Hồng Vũ",
+          "Bánh xèo cô Xuyên",
+          "Cơm Gà Xối Mắm B-Food",
+          "Cơm Gà Phố Hội"
+        ],
+        "canvasReused": true
+      }
+    },
+    {
+      "label": "Correspondance complète des dix plats, photos, score, prix et fiche existante",
+      "result": "OK",
+      "details": {
+        "matchedDishes": 10,
+        "paintedPhotos": 5,
+        "price": "40 000 VND",
+        "sharedMarkers": 2
+      }
+    },
+    {
+      "label": "Lien Google Maps externe correspondant au restaurant sélectionné",
+      "result": "OK",
+      "details": {
+        "target": "https://www.google.com/maps/dir/?api=1&destination=C%C6%A1m+G%C3%A0+Ph%E1%BB%91+H%E1%BB%99i%2C+67+%C4%90.+Tr%E1%BA%A7n+Nguy%C3%AAn+H%C3%A3n%2C+Nha+Trang%2C+Kh%C3%A1nh+H%C3%B2a+650000%2C+Vi%E1%BB%87t+Nam&destination_place_id=ChIJ14k_dwBncDERygEN__aByv0",
+        "newPage": "https://www.google.com/maps/dir/?api=1&destination=C%C6%A1m+G%C3%A0+Ph%E1%BB%91+H%E1%BB%99i%2C+67+%C4%90.+Tr%E1%BA%A7n+Nguy%C3%AAn+H%C3%A3n%2C+Nha+Trang%2C+Kh%C3%A1nh+H%C3%B2a+650000%2C+Vi%E1%BB%87t+Nam&destination_place_id=ChIJ14k_dwBncDERygEN__aByv0"
+      }
+    },
+    {
+      "label": "GPS autorisé, point bleu et recentrage sans changer la sélection",
+      "result": "OK"
+    },
+    {
+      "label": "Actualisation avec exclusions, suppression des anciens marqueurs, repère de secours",
+      "result": "OK",
+      "details": {
+        "results": 2,
+        "mappable": 1,
+        "unverified": 1,
+        "supabase": 0,
+        "ai": 0
+      }
+    },
+    {
+      "label": "Position refusée et coordonnées non autorisées ou manquantes",
+      "result": "OK"
+    },
+    {
+      "label": "Coupure OpenFreeMap style et retour immédiat à la liste",
+      "result": "OK",
+      "details": {
+        "blocked": 1
+      }
+    },
+    {
+      "label": "Coupure OpenFreeMap tuiles et retour immédiat à la liste",
+      "result": "OK",
+      "details": {
+        "blocked": 3
+      }
+    },
+    {
+      "label": "WebKit iPhone 390 × 844 émulé",
+      "result": "OK",
+      "details": {
+        "language": "vi",
+        "firstMapMs": 5056,
+        "horizontalOverflow": false,
+        "markerCount": 5
+      }
+    },
+    {
+      "label": "WebKit iPad 820 × 1180 émulé",
+      "result": "OK",
+      "details": {
+        "language": "fr",
+        "firstMapMs": 2823,
+        "horizontalOverflow": false,
+        "markerCount": 5
+      }
+    }
+  ],
+  "performance": {
+    "listMs": 1379,
+    "firstMapMs": 1956,
+    "warmMapMs": 1008
+  },
+  "browserErrors": [],
+  "resources": [
+    {
+      "url": "https://ngpcao-spec.github.io/helpeat-openfreemap-validation/assets/daily-map-UBspGTUl.css",
+      "status": 200
+    },
+    {
+      "url": "https://ngpcao-spec.github.io/helpeat-openfreemap-validation/assets/daily-map-BZ9B1G1E.js",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/styles/dark",
+      "status": 200
+    },
+    {
+      "url": "https://ngpcao-spec.github.io/helpeat-openfreemap-validation/assets/maplibre-gl-worker-twojjfEQ.mjs",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.json",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.png",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261214_190122_pt/14/13161/7630.pbf",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261214_190122_pt/14/13160/7630.pbf",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/256-511.pbf",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/7680-7935.pbf",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "status": 200
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261214_190122_pt/14/13161/7630.pbf",
+      "status": 200
+    }
+  ]
+}
