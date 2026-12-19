@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope)
 const cachePrefix = 'helpeat-shell:' + scope.pathname + ':'
-const release = '305fc408526a3d05'
-const assetFiles = ["assets/bun-DHTGWQ3z.webp","assets/com-CMhKdzF6.webp","assets/daily-map-validation-AN2i9i96.js","assets/helpeat-mascotte-8ho6obf2.webp","assets/hero-CDtZEc5A.webp","assets/index-2My1nqPI.js","assets/index-DKOn_45m.css","icon-192.png","icon-512.png","manifest.webmanifest","privacy.html"]
+const release = 'ccedfd14237ef807'
+const assetFiles = ["assets/bun-DHTGWQ3z.webp","assets/com-CMhKdzF6.webp","assets/daily-map-validation-DZPzP1hm.js","assets/helpeat-mascotte-8ho6obf2.webp","assets/hero-CDtZEc5A.webp","assets/index-CPWqMhIv.js","assets/index-DKOn_45m.css","icon-192.png","icon-512.png","manifest.webmanifest","privacy.html"]
 const mediaFiles = ["assets/helpeat-mascotte-BDMgPosY.mp4"]
 const cacheName = cachePrefix + release
 const shellDocument = new URL(release === 'source' ? 'index.html' : 'app-shell-' + release + '.html', scope).href
