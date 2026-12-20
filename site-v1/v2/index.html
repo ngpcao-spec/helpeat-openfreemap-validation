@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#11110F">
+    <meta name="description" content="Helpeat — Gợi ý món ăn, quán ăn và nhật ký bữa ăn.">
+    <meta name="apple-mobile-web-app-title" content="Helpeat">
+    <link rel="icon" href="./icon-192.png" type="image/png" >
+    <link rel="apple-touch-icon" href="./icon-192.png" >
+    <link rel="manifest" href="./manifest.webmanifest" >
+    <title>Helpeat</title>
+    <script type="module" crossorigin src="/helpeat-openfreemap-validation/v2/assets/index-CF1UiJCg.js"></script>
+    <link rel="stylesheet" crossorigin href="/helpeat-openfreemap-validation/v2/assets/index-CsDvBjVy.css">
+  </head>
+  <body>
+    <a id="skip" class="skip" href="#content">Đến nội dung</a>
+    <header id="header"></header>
+    <main id="content" tabindex="-1">
+      <p class="initial" id="startup-status" role="status">Đang mở Helpeat…</p>
+      <a class="button secondary" id="startup-retry" hidden>Thử lại</a>
+    </main>
+    <nav id="nav" hidden></nav>
+    <dialog id="dialog"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button type="button" class="button secondary app-update" id="app-update" hidden>Cập nhật Helpeat</button>
+    <script>
+      // Keep recovery available even if a cached page cannot load its JavaScript bundle.
+      (() => {
+        const status = document.getElementById('startup-status')
+        const retry = document.getElementById('startup-retry')
+        const retryUrl = new URL(location.href)
+        const retrying = retryUrl.searchParams.has('helpeat-retry')
+        retryUrl.searchParams.set('helpeat-retry', String(Date.now()))
+        retry.href = retryUrl.href
+        let french = false
+        try {
+          const key = location.pathname.includes('/pilot-v12/') ? 'helpeat-light-v12-language'
+            : location.pathname.includes('/helpeat-openfreemap-validation/') ? 'helpeat-map-validation-language'
+            : retryUrl.searchParams.get('mode') === 'demo' ? 'helpeat-demo-language' : 'helpeat-language'
+          french = localStorage.getItem(key) === 'fr'
+        } catch {}
+        const showRetry = () => {
+          if (!status.isConnected) return
+          status.textContent = french ? 'Helpeat met du temps à s’ouvrir. Réessayez dans un instant.'
+            : 'Helpeat đang mất nhiều thời gian để mở. Vui lòng thử lại.'
+          retry.textContent = french ? 'Réessayer' : 'Thử lại'
+          retry.hidden = false
+        }
+        setTimeout(showRetry, 12000)
+        window.addEventListener('error', event => {
+          if (!status.isConnected || event.target?.tagName !== 'SCRIPT' || event.target.type !== 'module') return
+          if (retrying) showRetry()
+          else location.replace(retryUrl.href)
+        }, true)
+        if ('serviceWorker' in navigator) {
+          const worker = navigator.serviceWorker
+          let previouslyControlled = Boolean(worker.controller)
+          const update = document.getElementById('app-update')
+          update.addEventListener('click', () => location.reload())
+          worker.addEventListener('controllerchange', () => {
+            if (!worker.controller) return
+            if (previouslyControlled) {
+              update.textContent = document.documentElement.lang === 'fr' || (status.isConnected && french)
+                ? 'Mettre à jour Helpeat' : 'Cập nhật Helpeat'
+              update.hidden = false
+            }
+            previouslyControlled = true
+          })
+          const registration = worker.register(new URL('./sw.js', document.baseURI), { updateViaCache: 'none' })
+            .catch(() => null)
+          let checkedAt = -Infinity
+          const checkUpdate = async () => {
+            if (!worker.controller || Date.now() - checkedAt < 60_000) return
+            checkedAt = Date.now()
+            const active = await registration
+            await active?.update().catch(() => {})
+          }
+          void checkUpdate()
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) void checkUpdate()
+          })
+        }
+      })()
+    </script>
+  </body>
+</html>

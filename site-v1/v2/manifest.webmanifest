@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Helpeat · Bản đồ V2",
+  "short_name": "Helpeat V2",
+  "description": "Gợi ý món ăn, quán ăn và nhật ký bữa ăn.",
+  "lang": "vi",
+  "start_url": "./#outing",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11110F",
+  "theme_color": "#11110F",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
